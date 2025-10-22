@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  skin-cancer-detection:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      - ../data:/app/data
+      - ../models:/app/models
+    environment:
+      - PYTHONPATH=/app/src
+    restart: unless-stopped
+
+  # Optional: Add database service for storing results
+  # postgres:
+  #   image: postgres:13
+  #   environment:
+  #     POSTGRES_DB: skin_cancer_db
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: password
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+# volumes:
+#   postgres_data:
